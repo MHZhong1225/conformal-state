@@ -195,7 +195,7 @@ Most baselines and DSS-CI are implemented in `core/methods.py`.
 
 If you use DSS-CI or this code in your research, please cite our paper.
 
-> 钟美荟, 徐鹏, 陈雷霆, 周帆. 基于前瞻式状态空间保形推断的动态不确定性校准[J]. 软件学报, 已录用.
+> 钟美荟, 徐鹏, 陈雷霆, 周帆. 基于前瞻式状态空间保形推断的动态不确定性校准[J]. 软件学报.
 
 ```bibtex
 @article{zhongDSSCI,
