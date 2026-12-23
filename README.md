@@ -1,14 +1,14 @@
-# Conformal Time Series
+# DSS-CI for Time-Series Forecasting
 
-Code for **Dynamic State-Space Conformal Control (DSS-CI)**, an online conformal calibration method for time-series prediction intervals under nonstationarity.
+**Dynamic State-Space Conformal Inference (DSS-CI)** calibrates prediction intervals online for nonstationary time series.
 
-DSS-CI decomposes the conformal threshold into:
+> **Dynamic Uncertainty Calibration via Anticipatory State-Space Conformal Inference**\
+> Meihui Zhong, Peng Xu, Leiting Chen, and Fan Zhou\
+> Accepted for publication in *Journal of Software* (《软件学报》). [Citation and BibTeX](#citation)
 
-- a state-space feedforward term that predicts the future scale of nonconformity scores;
-- a coverage-feedback correction term that maintains calibration;
-- an innovation-based gain schedule that increases the feedback step size when the score dynamics deviate from the Kalman prediction.
+DSS-CI uses a Kalman filter to predict the threshold for future nonconformity scores. It then adjusts the threshold using past coverage errors. Larger normalized Kalman innovations increase the feedback step size.
 
-The repository contains the method implementation, baseline conformal controllers, experiment configs, saved results, and plotting scripts used for the method paper.
+This repository includes the DSS-CI implementation, baseline methods, experiment configurations, saved results, and plotting scripts.
 
 ## Repository Layout
 
@@ -38,8 +38,8 @@ The repository contains the method implementation, baseline conformal controller
 The experiments use Python with NumPy/Pandas/Statsmodels/Darts and plotting libraries.
 
 ```bash
-git clone <repo-url>
-cd conformal-time-series
+git clone https://github.com/MHZhong1225/conformal-state.git
+cd conformal-state
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -191,3 +191,17 @@ Most baselines and DSS-CI are implemented in `core/methods.py`.
 - Transformer results may vary across hardware, PyTorch versions, and random initialization.
 - Some scripts use `python`; if your environment only exposes `python3`, either invoke the scripts with `python3` directly or create a `python` alias inside your virtual environment.
 
+## Citation
+
+If you use DSS-CI or this code in your research, please cite our paper.
+
+> 钟美荟, 徐鹏, 陈雷霆, 周帆. 基于前瞻式状态空间保形推断的动态不确定性校准[J]. 软件学报, 已录用.
+
+```bibtex
+@article{zhongDSSCI,
+  author  = {Zhong, Meihui and Xu, Peng and Chen, Leiting and Zhou, Fan},
+  title   = {Dynamic Uncertainty Calibration via Anticipatory State-Space Conformal Inference},
+  journal = {Journal of Software},
+  note    = {Accepted for publication (in Chinese)}
+}
+```
